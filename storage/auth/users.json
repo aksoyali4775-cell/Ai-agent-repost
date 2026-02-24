@@ -1,0 +1,34 @@
+[
+  {
+    "email": "test551852@mail.com",
+    "password_hash": "507c816a387fe91fe799e8b416e240a1$a5f8ec5f6a846467951ffe6f07a2671f87c344166163849197594d5e32cf7552"
+  },
+  {
+    "email": "admin123638@mail.com",
+    "password_hash": "42af0446ef97f789646aef67efdb409c$a4624f1ab1cb0c3cdfc1b027c8f3735126dc314989392c7f952736fd7d5e2512"
+  },
+  {
+    "email": "owner977901@mail.com",
+    "password_hash": "b56f745f43bc8f9afffa813c5075ffe3$cec4ef298d08a5bbe5ef54d937c61e200ff9014abf11f14c164fdeb27556e0d9"
+  },
+  {
+    "email": "owner646944@mail.com",
+    "password_hash": "27a42752e2af87e4f31368a823458945$5339b55bd1858705711b041815b469cdc617926e2faca9f3a58da9671b521664"
+  },
+  {
+    "email": "owner423539@mail.com",
+    "password_hash": "a92c5affdde19a93766b7fc5dd157858$e3cb1ca0e65ed8619844eff5bfbfa8c1e9aaec8f5a1940deb807e2c4eb312c83"
+  },
+  {
+    "email": "user5777@mail.com",
+    "password_hash": "1a91001f034cc09374b59ef265a1d55d$326a7baeffe9b8a90907afcb61978e9ef7233877c32233908d655faf12265b5e"
+  },
+  {
+    "email": "owner534706@mail.com",
+    "password_hash": "9f4b49ac0c9ff8045127ab30bba7fb17$335333db0f4b590a9ba0a30491729051ca96757454db233c13af0ef334cc1185"
+  },
+  {
+    "email": "aksoyali4775@gmail.com",
+    "password_hash": "ca4f97226c5bfaef34defe979953cf96$aa3c28461add9ce011146eb5a709380d76f7d39765e0ecfc4bd486c200ace9b6"
+  }
+]

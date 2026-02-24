@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Üye Ol</title>
+</head>
+<body>
+    <h1>Üye Ol</h1>
+
+    {% if error %}
+    <p><strong>Hata:</strong> {{ error }}</p>
+    {% endif %}
+
+    <form action="/auth/register" method="post">
+        <div>
+            <label for="email">E-posta</label>
+            <input id="email" name="email" type="email" value="{{ email }}" required>
+        </div>
+        <div>
+            <label for="password">Şifre</label>
+            <input id="password" name="password" type="password" minlength="6" required>
+        </div>
+        <div>
+            <label for="confirm_password">Şifre Tekrar</label>
+            <input id="confirm_password" name="confirm_password" type="password" minlength="6" required>
+        </div>
+        <button type="submit">Üye Ol</button>
+    </form>
+
+    <p>Zaten hesabın var mı? <a href="/auth/login">Giriş Yap</a></p>
+</body>
+</html>

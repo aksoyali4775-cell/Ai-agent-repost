@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Görsel Düzenleme Sonucu</title>
+</head>
+<body>
+    <p>Giriş yapan: <strong>{{ current_user }}</strong></p>
+    {% if is_admin %}
+    <p><a href="/admin">Admin Paneli</a></p>
+    {% endif %}
+    <form action="/auth/logout" method="post">
+        <button type="submit">Çıkış Yap</button>
+    </form>
+
+    <h1>Görsel Düzenleme Tamamlandı</h1>
+
+    <p><strong>İş Kimliği:</strong> {{ image_id }}</p>
+    <p><strong>Ürün Türü:</strong> {{ product_type }}</p>
+    <p><strong>Tarz:</strong> {{ style_prompt }}</p>
+    <p><strong>Not:</strong> Çıktı görselde güvenlik için AI etiketi bulunur.</p>
+
+    <h2>Önce</h2>
+    <img src="{{ source_url }}" alt="Kaynak görsel" width="360">
+
+    <h2>Sonra</h2>
+    <img src="{{ output_url }}" alt="Düzenlenen görsel" width="360">
+
+    <p><a href="{{ output_url }}" target="_blank">Görseli Önizle</a></p>
+    <p><a href="/web/images/{{ image_id }}/download">Görseli İndir</a></p>
+    <p><a href="/">Yeni Düzenleme</a></p>
+</body>
+</html>

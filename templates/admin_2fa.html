@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin 2FA</title>
+</head>
+<body>
+    <h1>Admin İkinci Doğrulama</h1>
+    <p>Kullanıcı: <strong>{{ current_user }}</strong></p>
+    <p>6 haneli doğrulama kodunu girin.</p>
+
+    {% if error %}
+    <p><strong>Hata:</strong> {{ error }}</p>
+    {% endif %}
+
+    <form action="/auth/2fa" method="post">
+        <label for="code">Kod</label>
+        <input id="code" name="code" type="text" pattern="[0-9]{6}" maxlength="6" required>
+        <button type="submit">Doğrula</button>
+    </form>
+
+    <p><a href="/">Ana Sayfa</a></p>
+</body>
+</html>

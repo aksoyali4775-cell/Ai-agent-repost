@@ -1,0 +1,32 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.env.*
+
+# Python tooling caches
+.pytest_cache/
+.mypy_cache/
+
+# Logs
+*.log
+
+storage/jobs/*.json
+storage/outputs/*
+storage/uploads/*
+storage/images/uploads/*
+storage/images/outputs/*
+storage/auth/sessions.json
+storage/auth/admin_2fa_sessions.json
+storage/auth/admin_2fa_challenges.json
+
+cookies.txt
+cookies_owner.txt
+cookies_user.txt
+
+# Editor/system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Paneli</title>
+</head>
+<body>
+    <p>Giriş yapan: <strong>{{ current_user }}</strong></p>
+    <form action="/auth/logout" method="post">
+        <button type="submit">Çıkış Yap</button>
+    </form>
+
+    <h1>Admin Paneli</h1>
+    <p><a href="/">Ana Sayfa</a></p>
+    <p><strong>Owner:</strong> {{ owner_email or 'Tanımlı değil' }}</p>
+    <p><strong>Owner girişi:</strong> {% if is_owner %}Evet{% else %}Hayır{% endif %}</p>
+
+    <h2>Genel İstatistikler</h2>
+    <ul>
+        <li>Toplam Kullanıcı: {{ user_count }}</li>
+        <li>Aktif Oturum: {{ active_session_count }}</li>
+        <li>Toplam Video İşi: {{ job_total }}</li>
+        <li>Queued: {{ job_status_counts.queued }}</li>
+        <li>Processing: {{ job_status_counts.processing }}</li>
+        <li>Completed: {{ job_status_counts.completed }}</li>
+        <li>Failed: {{ job_status_counts.failed }}</li>
+        <li>Yüklenen Ürün Görseli: {{ image_inputs_count }}</li>
+        <li>Oluşan Görsel Çıktısı: {{ image_outputs_count }}</li>
+    </ul>
+
+    <h2>Kullanıcılar</h2>
+    {% if all_users %}
+    <ul>
+        {% for email in all_users %}
+        <li>{{ email }}</li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p>Kayıtlı kullanıcı yok.</p>
+    {% endif %}
+
+    <h2>Admin Yetkili E-postalar</h2>
+    {% if admin_users %}
+    <ul>
+        {% for email in admin_users %}
+        <li>{{ email }}</li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p>Henüz admin tanımlı değil. `storage/auth/admins.json` dosyasına e-posta ekleyin.</p>
+    {% endif %}
+
+    <h2>Son 10 İş</h2>
+    {% if recent_jobs %}
+    <table border="1" cellpadding="6" cellspacing="0">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Durum</th>
+                <th>Model</th>
+                <th>Güncelleme</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for job in recent_jobs %}
+            <tr>
+                <td>{{ job.id }}</td>
+                <td>{{ job.status }}</td>
+                <td>{{ job.model_id }}</td>
+                <td>{{ job.updated_at }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>Henüz iş kaydı yok.</p>
+    {% endif %}
+</body>
+</html>

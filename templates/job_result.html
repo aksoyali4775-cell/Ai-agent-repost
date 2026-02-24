@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İş Durumu</title>
+</head>
+<body>
+    <p>Giriş yapan: <strong>{{ current_user }}</strong></p>
+    {% if is_admin %}
+    <p><a href="/admin">Admin Paneli</a></p>
+    {% endif %}
+    <form action="/auth/logout" method="post">
+        <button type="submit">Çıkış Yap</button>
+    </form>
+
+    <h1>İş Oluşturuldu</h1>
+
+    <p><strong>İş Kimliği:</strong> {{ job.id }}</p>
+    <p><strong>Durum:</strong> {{ job.status }}</p>
+    <p><strong>Model:</strong> {{ job.model_id }}</p>
+    <p><strong>Ürün Özeti:</strong> {{ job.product_brief }}</p>
+    <p><strong>Stil Özeti:</strong> {{ job.style_brief or '-' }}</p>
+
+    <p><strong>Kaynak Video:</strong> {{ job.source_video_path }}</p>
+    <p><strong>Çıktı Video:</strong> {{ job.output_video_path or '-' }}</p>
+
+    {% if job.status == 'completed' %}
+    <p>
+        <a href="/web/jobs/{{ job.id }}/preview" target="_blank">Videoyu Önizle</a>
+    </p>
+    <p>
+        <a href="/web/jobs/{{ job.id }}/download">Videoyu İndir</a>
+    </p>
+    {% else %}
+    <form action="/web/jobs/{{ job.id }}/simulate-complete" method="post">
+        <button type="submit">Demoda Tamamla</button>
+    </form>
+    {% endif %}
+
+    <p><a href="/web/jobs/{{ job.id }}">Durumu Yenile</a></p>
+    <p><a href="/">Yeni İş Oluştur</a></p>
+</body>
+</html>

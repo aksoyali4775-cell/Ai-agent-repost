@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Model Swap - Test</title>
+</head>
+<body>
+    <p>Giriş yapan: <strong>{{ current_user }}</strong></p>
+    {% if is_admin %}
+    <p><a href="/admin">Admin Paneli</a></p>
+    {% endif %}
+    <form action="/auth/logout" method="post">
+        <button type="submit">Çıkış Yap</button>
+    </form>
+
+    <h1>AI Model Swap Test Ekranı</h1>
+    <p>Video yükle, hazır model seç, iş oluştur.</p>
+
+    {% if error %}
+    <p><strong>Hata:</strong> {{ error }}</p>
+    {% endif %}
+
+    <form action="/web/jobs" method="post" enctype="multipart/form-data">
+        <div>
+            <label for="model_id">Hazır Model</label>
+            <select id="model_id" name="model_id" required>
+                <option value="">Model seç</option>
+                {% for model in models %}
+                <option value="{{ model.id }}" {% if values.model_id == model.id %}selected{% endif %}>
+                    {{ model.name }} ({{ model.gender }}) - {{ model.style_note }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div>
+            <label for="product_brief">Ürün Açıklaması</label>
+            <input
+                id="product_brief"
+                name="product_brief"
+                type="text"
+                value="{{ values.product_brief }}"
+                required
+            >
+        </div>
+
+        <div>
+            <label for="style_brief">Stil Notu (Opsiyonel)</label>
+            <input
+                id="style_brief"
+                name="style_brief"
+                type="text"
+                value="{{ values.style_brief }}"
+            >
+        </div>
+
+        <div>
+            <label for="video">Video</label>
+            <input id="video" name="video" type="file" accept=".mp4,.mov,.webm,.mkv" required>
+        </div>
+
+        <button type="submit">İşi Oluştur</button>
+    </form>
+
+    <hr>
+
+    <h2>Ürün Görseli Düzenleme (Takı, Bardak vb.)</h2>
+    <p>Bu alan yalnızca ürün görselleri içindir. İnsan yüzü içeren görseller reddedilir.</p>
+
+    {% if image_error %}
+    <p><strong>Görsel Hatası:</strong> {{ image_error }}</p>
+    {% endif %}
+
+    <form action="/web/images/edit" method="post" enctype="multipart/form-data">
+        <div>
+            <label for="product_type">Ürün Türü</label>
+            <input
+                id="product_type"
+                name="product_type"
+                type="text"
+                placeholder="Örn: Takı, Bardak"
+                value="{{ image_values.product_type }}"
+                required
+            >
+        </div>
+
+        <div>
+            <label for="style_prompt">İstenen Tarz</label>
+            <input
+                id="style_prompt"
+                name="style_prompt"
+                type="text"
+                placeholder="Örn: Minimal, Luxury, Vintage"
+                value="{{ image_values.style_prompt }}"
+                required
+            >
+        </div>
+
+        <div>
+            <label for="image">Ürün Görseli</label>
+            <input id="image" name="image" type="file" accept=".png,.jpg,.jpeg,.webp" required>
+        </div>
+
+        <button type="submit">Görseli Düzenle</button>
+    </form>
+
+    <p>API dokümantasyonu: <a href="/docs">/docs</a></p>
+</body>
+</html>
